@@ -1,0 +1,16 @@
+export type ScreenEffectType =
+  | 'rain'
+  | 'driftingLeaves'
+  | 'mist'
+  | 'smoke'
+  | 'forge'
+  | 'sparkle'
+  | 'dust'
+  | 'sun'
+  | 'bubbles'
+  | 'steam'
+  | 'chromatic'
+  | 'aurora'
+  | 'fireflies'
+  | 'jadeForest'
+  | 'snow';

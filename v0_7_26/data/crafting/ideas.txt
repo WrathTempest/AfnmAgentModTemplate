@@ -1,0 +1,11 @@
+Pay stability for delayed qi pool
+Block completion, leave at 1 remaining
+
+create big stability actions
+create delay actions
+create single use actions
+more insight building skills (completion one)
+first turn skills
+
+
+add the condition package to pi lip

@@ -1,5 +1,82 @@
 {
-  "entries": {},
+  "entries": {
+    "data/src/modContent:Heavenly Demon": {
+      "Heavenly Demon": {
+        "english": "Heavenly Demon",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[name] Heavenly Demon",
+            "objectId": "src/modContent:Heavenly Demon"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-name",
+            "file": "src/modContent/customDestiny.ts",
+            "parentId": "Heavenly Demon"
+          }
+        ],
+        "translationContext": ""
+      },
+      "The heavens may name you an aberration, and the righteous sects may call you their enemy, but neither can deny your strength. You will carve your own path through the cultivation world and bring even the heavens to heel.": {
+        "english": "The heavens may name you an aberration, and the righteous sects may call you their enemy, but neither can deny your strength. You will carve your own path through the cultivation world and bring even the heavens to heel.",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[description] The heavens may name you an aberration, and the righteous sects may call you their enemy, but neither can deny your strength. You will carve your own path through the cultivation world and bring even the heavens to heel.",
+            "objectId": "src/modContent:Heavenly Demon"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-description",
+            "file": "src/modContent/customDestiny.ts",
+            "parentId": "Heavenly Demon"
+          }
+        ],
+        "translationContext": ""
+      }
+    },
+    "data/src/modContent:Heavenly Demon Reborn": {
+      "Heavenly Demon Reborn": {
+        "english": "Heavenly Demon Reborn",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[name] Heavenly Demon Reborn",
+            "objectId": "src/modContent:Heavenly Demon Reborn"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-name",
+            "file": "src/modContent/customBackground.ts",
+            "parentId": "Heavenly Demon Reborn"
+          }
+        ],
+        "translationContext": ""
+      },
+      "Marked by a fate feared across the cultivation world, you were raised beyond the reach of the great sects. Hardship forged your body and sharpened your will. You now walk the demonic path on your own terms, gathering strength enough to make even the heavens take notice.": {
+        "english": "Marked by a fate feared across the cultivation world, you were raised beyond the reach of the great sects. Hardship forged your body and sharpened your will. You now walk the demonic path on your own terms, gathering strength enough to make even the heavens take notice.",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[description] Marked by a fate feared across the cultivation world, you were raised beyond the reach of the great sects. Hardship forged your body and sharpened your will. You now walk the demonic path on your own terms, gathering strength enough to make even the heavens take notice.",
+            "objectId": "src/modContent:Heavenly Demon Reborn"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-description",
+            "file": "src/modContent/customBackground.ts",
+            "parentId": "Heavenly Demon Reborn"
+          }
+        ],
+        "translationContext": ""
+      }
+    }
+  },
   "format": "afnm-translation-metadata",
   "maxFileBytes": 1048576,
   "partitioning": "group-hash-8-v1",

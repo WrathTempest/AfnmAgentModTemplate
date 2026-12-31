@@ -1,0 +1,192 @@
+import type { WorldScene } from '../../../../../types/worldScene';
+import { swordUnderTheCorniceArt } from './illustrations';
+import { act } from '../shared/actions';
+import { performance } from '../shared/performance';
+import * as callings from '../shared/callings';
+import { encounterWeight, oneOf, rememberEncounter, resident } from '../shared/encounters';
+
+const play = performance(
+  'A flying sword under the cornice',
+  { roles: ['scout', 'rider', 'elder'], equipment: 'scout' },
+  swordUnderTheCorniceArt,
+);
+
+export const swordUnderTheCorniceScene: WorldScene = {
+  id: 'cultivation-sword-under-the-cornice',
+  inputs: {
+    site: play.site,
+    participants: { scout: resident, rider: resident, elder: resident },
+    features: {
+      landmark: (feature) =>
+        ['crevasse'].some((tag) => feature.tags.has(tag) || feature.cell.terrain === tag),
+    },
+    weight: encounterWeight([callings.sword, callings.seeker], 1.35),
+  },
+  steps: [
+    ...oneOf(
+      [
+        play.opening([
+          play.beat(2.3, {
+            scout: act.walk(-0.074, 0.024),
+            rider: act.walk(0.16, -0.14),
+            elder: act.walk(-0.15, 0.13),
+          }),
+          play.beat(2.2, {
+            scout: act.kneel(-0.074, 0.024),
+            rider: act.guard(0.074, -0.024),
+            elder: act.gather(-0.15, 0.13),
+          }),
+          play.beat(1.55, {
+            scout: act.hit(0.035, -0.011),
+            rider: act.fly(0.17, 0.015),
+            elder: act.pull(-0.15, 0.13),
+          }),
+          play.beat(1.9, {
+            scout: act.down(0.035, -0.011),
+            rider: act.fly(0.21, -0.05),
+            elder: act.brace(-0.074, 0.024),
+          }),
+          play.beat(2.2, {
+            scout: act.pull(-0.034, 0.009),
+            rider: act.fly(0.21, -0.05),
+            elder: act.cast(-0.074, 0.024),
+          }),
+          play.beat(1.7, {
+            scout: act.guard(-0.034, 0.009),
+            rider: act.hit(0.21, -0.05),
+            elder: act.pull(-0.074, 0.024),
+          }),
+          play.beat(2.1, {
+            scout: act.lift(-0.074, 0.024),
+            rider: act.fly(0.074, -0.024),
+            elder: act.guard(-0.034, 0.009),
+          }),
+          play.beat(2.1, {
+            scout: act.land(-0.074, 0.024),
+            rider: act.land(0.17, 0.015),
+            elder: act.pull(-0.034, 0.009),
+          }),
+          play.beat(2.4, {
+            scout: act.kneel(-0.074, 0.024),
+            rider: act.handoff(0.074, -0.024),
+            elder: act.gather(-0.034, 0.009),
+          }),
+          play.beat(2.2, {
+            scout: act.walk(-0.17, 0.015),
+            rider: act.walk(0.17, 0.015),
+            elder: act.walk(-0.15, -0.14),
+          }),
+        ]),
+      ],
+      [
+        play.alternative([
+          play.beat(2.2, {
+            scout: act.walk(-0.074, 0.024),
+            rider: act.walk(0.16, -0.14),
+            elder: act.walk(-0.15, 0.13),
+          }),
+          play.beat(2.1, {
+            scout: act.search(-0.074, 0.024),
+            rider: act.guard(0.074, -0.024),
+            elder: act.gather(-0.15, 0.13),
+          }),
+          play.beat(1.6, {
+            scout: act.hit(0.035, -0.011),
+            rider: act.fly(0.17, 0.015),
+            elder: act.brace(-0.15, 0.13),
+          }),
+          play.beat(1.9, {
+            scout: act.down(0.035, -0.011),
+            rider: act.fly(0.21, -0.05),
+            elder: act.pull(-0.074, 0.024),
+          }),
+          play.beat(2.3, {
+            scout: act.kneel(-0.034, 0.009),
+            rider: act.fly(0.21, -0.05),
+            elder: act.cast(-0.074, 0.024),
+          }),
+          play.beat(1.65, {
+            scout: act.hit(0.035, -0.011),
+            rider: act.guard(0.21, -0.05),
+            elder: act.pull(-0.074, 0.024),
+          }),
+          play.beat(2.2, {
+            scout: act.pull(-0.074, 0.024),
+            rider: act.fly(0.074, -0.024),
+            elder: act.cast(-0.034, 0.009),
+          }),
+          play.beat(2.3, {
+            scout: act.land(-0.074, 0.024),
+            rider: act.land(0.17, 0.015),
+            elder: act.gather(-0.034, 0.009),
+          }),
+          play.beat(2.3, {
+            scout: act.handoff(-0.074, 0.024),
+            rider: act.kneel(0.074, -0.024),
+            elder: act.lift(-0.034, 0.009),
+          }),
+          play.beat(2.3, {
+            scout: act.walk(-0.17, 0.015),
+            rider: act.walk(0.17, 0.015),
+            elder: act.walk(-0.15, -0.14),
+          }),
+        ]),
+      ],
+      [
+        play.finale([
+          play.beat(2.2, {
+            scout: act.walk(-0.074, 0.024),
+            rider: act.walk(0.16, -0.14),
+            elder: act.walk(-0.15, 0.13),
+          }),
+          play.beat(2, {
+            scout: act.kneel(-0.074, 0.024),
+            rider: act.guard(0.074, -0.024),
+            elder: act.gather(-0.15, 0.13),
+          }),
+          play.beat(1.55, {
+            scout: act.hit(0.035, -0.011),
+            rider: act.fly(0.17, 0.015),
+            elder: act.pull(-0.15, 0.13),
+          }),
+          play.beat(2, {
+            scout: act.down(0.035, -0.011),
+            rider: act.fly(0.21, -0.05),
+            elder: act.cast(-0.074, 0.024),
+          }),
+          play.beat(2.2, {
+            scout: act.lift(-0.034, 0.009),
+            rider: act.fly(0.21, -0.05),
+            elder: act.guard(-0.074, 0.024),
+          }),
+          play.beat(1.65, {
+            scout: act.hit(-0.034, 0.009),
+            rider: act.brace(0.21, -0.05),
+            elder: act.cast(-0.074, 0.024),
+          }),
+          play.beat(2.2, {
+            scout: act.pull(-0.074, 0.024),
+            rider: act.fly(0.074, -0.024),
+            elder: act.lift(-0.034, 0.009),
+          }),
+          play.beat(2.4, {
+            scout: act.land(-0.074, 0.024),
+            rider: act.land(0.17, 0.015),
+            elder: act.gather(-0.034, 0.009),
+          }),
+          play.beat(2.2, {
+            scout: act.bow(-0.074, 0.024),
+            rider: act.handoff(0.074, -0.024),
+            elder: act.lift(-0.034, 0.009),
+          }),
+          play.beat(2.3, {
+            scout: act.walk(-0.17, 0.015),
+            rider: act.walk(0.17, 0.015),
+            elder: act.walk(-0.15, -0.14),
+          }),
+        ]),
+      ],
+    ),
+    rememberEncounter('A flying sword under the cornice'),
+  ],
+};

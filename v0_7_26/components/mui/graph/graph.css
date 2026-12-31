@@ -1,0 +1,181 @@
+.floatingedges {
+  flex-direction: column;
+  display: flex;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.floatingedges .react-flow__handle {
+  opacity: 0;
+}
+
+.map-route-flow {
+  /* Dash motion needs at most 30 paint updates per second, even on 90Hz decks. */
+  animation: mapRouteFlow 1s steps(30) infinite;
+}
+
+@keyframes mapRouteFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+
+/* Update the selected marker immediately during camera input. Interpolating
+   its whole-subtree glow repaints the marker and its sprites on each frame. */
+.floatingedges .react-flow[data-map-camera-moving='true'] .react-flow__node-location {
+  transition: none;
+}
+
+/* Static marker content needs no theme/context subscriptions per wrapper. */
+.location-marker-content {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2000;
+}
+
+.location-marker-icon-frame {
+  position: relative;
+}
+
+.location-marker-icon {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  user-select: none;
+  pointer-events: none;
+  filter: sepia(0.12) saturate(1.08) contrast(1.15);
+  opacity: 1;
+}
+
+.location-marker-overlay {
+  position: absolute;
+  z-index: 2300;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.location-marker-spacer {
+  flex-grow: 1;
+}
+
+.location-marker-label {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: calc(100% - 28px);
+  left: 0;
+  width: 100%;
+  z-index: 3000;
+}
+
+.location-marker-label p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 150%;
+  color: #3d2f1f;
+  font-family: fancyFont;
+  white-space: nowrap;
+  background-color: rgb(247, 233, 194);
+  border: 1.5px solid rgba(54, 35, 18, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(30, 18, 8, 0.65);
+  line-height: 1.1;
+  padding: 2px 8px;
+  text-shadow: 0 1px 0 rgba(255, 250, 227, 0.9);
+  letter-spacing: 0.035em;
+}
+
+/* Decorative NPCs need no theme/context subscriptions per wrapper. Keep their
+   styles shared so a crowded location can enter view within one frame. */
+.location-character-marker {
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -117px);
+}
+
+.location-character-notification {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+}
+
+.location-character-notification p {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.00938em;
+  color: red;
+  font-size: 225%;
+  text-shadow:
+    1px 1px 0 #000,
+    -1px 1px 0 #000,
+    1px -1px 0 #000,
+    -1px -1px 0 #000;
+}
+
+.location-character-sprite-frame {
+  position: relative;
+  width: 108px;
+  height: 138px;
+}
+
+/* Keep filtered character sprites and their cast shadows stable during pans. */
+.location-character-base {
+  width: 75px;
+  height: 36px;
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(ellipse at 45% 35%, rgba(255, 244, 204, 0.18) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(38, 27, 18, 0.48) 0%, rgba(19, 13, 9, 0.66) 100%);
+  border: 4px solid #d4af37;
+  outline-offset: -7px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    0 0 7px rgba(212, 175, 55, 0.55),
+    0 5px 6px rgba(28, 17, 8, 0.75);
+  transform: translate3d(-50%, 0, 0);
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+.location-character-base::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--afnm-locationnode-46-0);
+  opacity: 0.24;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.location-character-sprite {
+  position: absolute;
+  width: 117px;
+  height: 117px;
+  left: calc(50% - 58.5px);
+  bottom: 18px;
+  z-index: 1;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: high-quality;
+  user-select: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}

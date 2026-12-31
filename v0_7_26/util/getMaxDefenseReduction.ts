@@ -1,0 +1,1 @@
+export const maxDefenseReduction = 0.3;

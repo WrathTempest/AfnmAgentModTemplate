@@ -1,0 +1,56 @@
+﻿.relic-appraisal {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 51%, #17232cf5 0%, #0b1018fa 46%, #040508fc 100%);
+  opacity: 1;
+  transition: opacity 450ms ease-out;
+}
+.relic-appraisal.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.relic-appraisal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.relic-appraisal-heading {
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  right: 5%;
+  text-align: center;
+  color: #f4e4bc;
+  pointer-events: none;
+  text-shadow:
+    0 2px 8px #000,
+    0 0 28px #e6b76740;
+}
+.relic-appraisal-heading h2 {
+  font-family: fancyFont, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3.5vw, 46px);
+  margin: 0;
+}
+.relic-appraisal-heading p {
+  color: #c1b8a5;
+  margin: 10px 0 0;
+}
+.relic-appraisal-controls {
+  position: absolute;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .relic-appraisal {
+    transition: none;
+  }
+}

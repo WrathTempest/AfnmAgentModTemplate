@@ -1,9 +1,9 @@
 {
-  "name": "afnm-my-mod",
-  "version": "0.1.0",
+  "name": "Personal-AFNM-Mod",
+  "version": "1.0.0",
   "description": "Starter AFNM mod scaffold with runtime validation and workshop packaging helpers.",
   "author": {
-    "name": "your-name"
+    "name": "Eut"
   },
   "gameVersion": "0.7.23",
   "packageManager": "bun@1.4.5",
@@ -23,6 +23,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "build": "webpack --mode production",
+    "build:deploy": "npm run build && node scripts/deploy-local.js",
     "postbuild": "node scripts/copy-translations.js && node scripts/zip-dist.js",
     "package:validate": "node scripts/validate-package.js",
     "scaffold:smoke": "node scripts/scaffold-smoke.js",

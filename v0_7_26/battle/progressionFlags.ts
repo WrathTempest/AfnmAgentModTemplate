@@ -1,0 +1,15 @@
+export const battleInstructionStarted = 'battleInstructionStarted';
+export const battleInstructionComplete = 'battleInstructionComplete';
+export const battleCrystalExchanges = 'battleCrystalExchanges';
+export const battleArtsPrepared = 'battleArtsPrepared';
+export const battleArtsLearned = 'battleArtsLearned';
+export const battleArtsTutorialFlag = 'sectBattleArtsTutorial';
+export const battleTrainingVictories = 'battleTrainingVictories';
+export const battleRaidVictories = 'battleRaidVictories';
+export const battleLifesavingUnlocked = 'battleLifesavingUnlocked';
+export const battleFinishersUnlocked = 'battleFinishersUnlocked';
+export const battleLifesavingTrialComplete = 'battleLifesavingTrialComplete';
+export const battleFinisherTrialComplete = 'battleFinisherTrialComplete';
+export const battleLifesavingTrialStarted = 'battleLifesavingTrialStarted';
+export const battleFinisherTrialStarted = 'battleFinisherTrialStarted';
+export const battlePreparationStepsVersion = 'battlePreparationStepsVersion';

@@ -1,5 +1,10 @@
 import type { ModAPI, ModOptionsFC, RootState } from 'afnm-types';
 import {
+  CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG,
+  customOrphanBackground,
+} from './customBackground';
+import { customOrphanDestiny } from './customDestiny';
+import {
   getEnabledFlagKey,
   normalizeEnabledFlag,
   readTemplateConfig,
@@ -175,6 +180,56 @@ function registerOptionsUi(modApi: ModAPI) {
   modApi.actions?.registerOptionsUI?.(TemplateOptions);
 }
 
+function registerBackgroundAndDestiny(modApi: ModAPI) {
+  modApi.actions?.addDestiny?.(customOrphanDestiny);
+  modApi.actions?.addChildBackground?.(customOrphanBackground);
+}
+
+function registerBackgroundDisableProtection(modApi: ModAPI) {
+  modApi.hooks?.onCreatePlayerCombatEntity?.((player, combatEntity, _breakthrough, flags) => {
+    const hasBackground = player.background.includes(customOrphanBackground.name);
+    const hasBackgroundFlag = flags[CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG] === 1;
+    if (!hasBackground && !hasBackgroundFlag) return combatEntity;
+
+    const interceptorName = `${customOrphanBackground.name} — Disable Protection`;
+    if (combatEntity.buffs.some((buff) => buff.name === interceptorName)) {
+      return combatEntity;
+    }
+
+    // This passive intercepts ordinary incoming buffs that grant one of the
+    // disabled stats. AFNM blocks the whole matching buff stack, so a mixed
+    // buff with another useful stat/effect is blocked too. Instant applications
+    // and direct stat writes do not pass through this interceptor.
+    combatEntity.buffs.push({
+      name: interceptorName,
+      icon: '',
+      canStack: false,
+      stacks: 1,
+      stats: undefined,
+      deweight: true,
+      interceptBuffEffects: [
+        {
+          statFilter: [
+            'fistDisabled',
+            'bloodDisabled',
+            'blossomDisabled',
+            'cloudDisabled',
+            'celestialDisabled',
+            'weaponDisabled',
+            'noneDisabled',
+            'pillsDisabled',
+            'dropletsDisabled',
+          ],
+          effects: [],
+          blockAmount: { value: 1, stat: undefined, eqn: 'incoming' },
+        },
+      ],
+    });
+
+    return combatEntity;
+  });
+}
+
 function registerSnapshotListener(modApi: ModAPI) {
   updateLastKnownLocation(modApi.getGameStateSnapshot?.() ?? null);
 
@@ -203,6 +258,8 @@ function install() {
 
   ensureDefaultConfig();
   installDebugApi();
+  registerBackgroundAndDestiny(modApi);
+  registerBackgroundDisableProtection(modApi);
   registerOptionsUi(modApi);
   registerSnapshotListener(modApi);
 

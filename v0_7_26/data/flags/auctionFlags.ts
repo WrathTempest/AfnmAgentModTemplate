@@ -1,0 +1,10 @@
+export const auctionCompleteFlag = 'auctionComplete';
+export const doneAuction = 'doneAuction';
+export const doneStoneCutting = 'doneStoneCutting';
+export const doneFallenStar = 'doneFallenStar';
+export const carefulInvestmentUnlocked = 'carefulInvestment';
+export const knowTheMarketUnlocked = 'knowTheMarket';
+export const riskyGambleUnlocked = 'riskyGamble';
+export const stokeInterestUnlocked = 'stokeInterest';
+export const auctionSellingUnlocked = 'auctionSellingUnlocked';
+export const auctionCompletionCount = 'auctionCompletionCount';

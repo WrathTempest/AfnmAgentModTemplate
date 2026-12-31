@@ -1,0 +1,66 @@
+.progenitor-chorus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #382b19;
+}
+
+.progenitor-chorus-verse,
+.progenitor-chorus-answer {
+  position: absolute;
+  bottom: 143px;
+  padding: 0.38em 0.75em;
+  border: 1px solid #947446;
+  border-radius: 12px;
+  background: #fbf0d7;
+  box-shadow: 0 2px 6px #0008;
+  text-align: center;
+  line-height: 1.28;
+}
+
+.progenitor-chorus-verse {
+  left: 2%;
+  width: max-content;
+  max-width: 26%;
+  box-sizing: border-box;
+  text-wrap: balance;
+}
+
+.progenitor-chorus-answer {
+  right: 12%;
+  color: #665023;
+}
+
+.progenitor-chorus-verse::before,
+.progenitor-chorus-verse::after,
+.progenitor-chorus-answer::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 24%;
+  width: 9px;
+  height: 9px;
+  background: #fbf0d7;
+  border-right: 1px solid #947446;
+  border-bottom: 1px solid #947446;
+  transform: rotate(45deg);
+}
+
+.progenitor-chorus-verse::after {
+  left: 72%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progenitor-chorus-answer {
+    animation: progenitor-chorus-lift 0.36s ease-out;
+  }
+
+  @keyframes progenitor-chorus-lift {
+    from {
+      transform: translateY(4px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

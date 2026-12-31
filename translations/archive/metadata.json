@@ -1,0 +1,82 @@
+{
+  "entries": {
+    "$unplaced": {
+      "A life spent traveling taught you to adapt quickly and find opportunity wherever you arrive.": {
+        "english": "A life spent traveling taught you to adapt quickly and find opportunity wherever you arrive.",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[description] A life spent traveling taught you to adapt quickly and find opportunity wherever you arrive.",
+            "objectId": "src/modContent:Child of the Long Road"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-description",
+            "file": "src/modContent/customDestiny.ts",
+            "parentId": "Child of the Long Road"
+          }
+        ],
+        "translationContext": ""
+      },
+      "Child of the Long Road": {
+        "english": "Child of the Long Road",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[name] Child of the Long Road",
+            "objectId": "src/modContent:Child of the Long Road"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-name",
+            "file": "src/modContent/customDestiny.ts",
+            "parentId": "Child of the Long Road"
+          }
+        ],
+        "translationContext": ""
+      },
+      "Orphan of the Ashen Road": {
+        "english": "Orphan of the Ashen Road",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[name] Orphan of the Ashen Road",
+            "objectId": "src/modContent:Orphan of the Ashen Road"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-name",
+            "file": "src/modContent/customBackground.ts",
+            "parentId": "Orphan of the Ashen Road"
+          }
+        ],
+        "translationContext": ""
+      },
+      "You grew up alone on the roads between settlements, learning to survive by watching, listening, and making do with what others left behind.": {
+        "english": "You grew up alone on the roads between settlements, learning to survive by watching, listening, and making do with what others left behind.",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[description] You grew up alone on the roads between settlements, learning to survive by watching, listening, and making do with what others left behind.",
+            "objectId": "src/modContent:Orphan of the Ashen Road"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-description",
+            "file": "src/modContent/customBackground.ts",
+            "parentId": "Orphan of the Ashen Road"
+          }
+        ],
+        "translationContext": ""
+      }
+    }
+  },
+  "format": "afnm-translation-metadata",
+  "maxFileBytes": 1048576,
+  "partitioning": "group-hash-8-v1",
+  "version": 2
+}

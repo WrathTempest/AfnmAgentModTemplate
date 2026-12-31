@@ -1,0 +1,20 @@
+/** Shared effect identifiers, independent of combat entities and game data. */
+export type TechniqueEffectKind =
+  | 'buffSelf'
+  | 'consumeSelf'
+  | 'buffTarget'
+  | 'consumeTarget'
+  | 'damage'
+  | 'damageSelf'
+  | 'barrier'
+  | 'heal'
+  | 'temporaryHealth'
+  | 'convertSelf'
+  | 'convertDefense'
+  | 'mergeSelf'
+  | 'restoreDroplets'
+  | 'cleanseToxicity'
+  | 'modifyBuffGroup'
+  | 'trigger'
+  | 'repair'
+  | 'permanentStatChange';

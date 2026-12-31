@@ -1,0 +1,63 @@
+import { genericMan2 } from '../../../characters/generic/genericMan2';
+import { EnemyEntity } from '../../../../types/entity';
+
+import { regenPillPlusMap } from '../../../items/pills/combatPills/regenPill';
+import { healingPillMap } from '../../../items/pills/combatPills/healingPill';
+import { ironRose } from '../../../techniques/blossom/1/ironRose';
+import { razorRose } from '../../../techniques/blossom/1/razorRose';
+import { petalCascade } from '../../../techniques/blossom/1/petalCascade';
+import { flag } from '../../../../util/flag';
+import { fragrantBlossom } from '../../../techniques/blossom/blossom';
+import { nineMountainHammerPlus } from '../../../items/artefacts/nineMountainHammer';
+import { floweringSurge } from '../../../techniques/blossom/3/floweringSurge';
+import { seedFragrantRose } from '../../../techniques/blossom/2/seedFragrantRose';
+import { toxicPetaledge } from '../../../techniques/blossom/3/toxicPetaledge';
+
+export const liangYinhua: EnemyEntity = {
+  ...genericMan2,
+  name: 'Liang Yinhua',
+
+  imageScale: 1,
+  realm: 'coreFormation',
+  realmProgress: 'Late',
+  difficulty: 'hard',
+  battleLength: 'long',
+  shardMult: 0,
+  isCharacter: true,
+  stances: [
+    {
+      name: 'build',
+      techniques: [floweringSurge, seedFragrantRose, ironRose, razorRose, ironRose, razorRose],
+    },
+    {
+      name: 'unleash',
+      techniques: [floweringSurge, razorRose, razorRose, razorRose, petalCascade, toxicPetaledge],
+    },
+  ],
+  stanceRotation: [
+    {
+      kind: 'single',
+      stance: 'build',
+    },
+  ],
+  rotationOverrides: [
+    {
+      kind: 'single',
+      condition: `${flag(fragrantBlossom.name)} > 60`,
+      stance: 'unleash',
+      repeatable: true,
+    },
+  ],
+  drops: [],
+  artefacts: [nineMountainHammerPlus],
+  pills: [
+    {
+      condition: 'hp < 0.7 * maxhp',
+      pill: regenPillPlusMap.coreFormation,
+    },
+    {
+      condition: 'hp < 0.4 * maxhp',
+      pill: healingPillMap.coreFormation,
+    },
+  ],
+};

@@ -1,0 +1,1 @@
+Weapon that requires shards each technique or it breaks

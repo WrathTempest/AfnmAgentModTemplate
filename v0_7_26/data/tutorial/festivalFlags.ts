@@ -1,0 +1,17 @@
+export const festivalActive = 'openingFestivalActive';
+export const festivalEnded = 'openingFestivalEnded';
+export const festivalManualChosen = 'openingManualChosen';
+export const festivalTournamentAccepted = 'openingTournamentAccepted';
+export const festivalTrainingAccepted = 'openingTrainingAccepted';
+export const festivalTournamentWon = 'openingTournamentWon';
+export const festivalBakeryVisited = 'openingBakeryVisited';
+export const festivalBakingAccepted = 'openingBakingAccepted';
+export const festivalShoppingAccepted = 'openingShoppingAccepted';
+export const festivalTidaoMet = 'openingTidaoMet';
+export const festivalTournamentCompleted = 'openingTournamentCompleted';
+export const festivalTournamentHealed = 'openingTournamentHealed';
+export const festivalTournamentPaid = 'openingTournamentPaid';
+export const festivalStewardPromptSeen = 'openingStewardPromptSeen';
+export const festivalInductionActive = 'openingInductionActive';
+export const festivalInductionReady = 'openingInductionReady';
+export const festivalRequestsComplete = `openingBakingDone && openingShoppingDone && openingTrainingDone && openingLoreDone && ${festivalTidaoMet} && ${festivalTournamentCompleted} && ${festivalTournamentHealed}`;
