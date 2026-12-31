@@ -14,19 +14,20 @@ describe('template config helpers', () => {
     expect(readTemplateConfig({}, 'afnm-my-mod')).toEqual({
       enabled: true,
       combatSpriteScale: 1.25,
+      colorTemperatureKelvin: 8800,
     });
   });
 
   it('treats 0 as disabled and any non-zero value as enabled', () => {
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 0 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: false, combatSpriteScale: 1.25 });
+    ).toEqual({ enabled: false, combatSpriteScale: 1.25, colorTemperatureKelvin: 8800 });
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 1 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: true, combatSpriteScale: 1.25 });
+    ).toEqual({ enabled: true, combatSpriteScale: 1.25, colorTemperatureKelvin: 8800 });
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 2 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: true, combatSpriteScale: 1.25 });
+    ).toEqual({ enabled: true, combatSpriteScale: 1.25, colorTemperatureKelvin: 8800 });
   });
 
   it('normalizes booleans to numeric global flag values', () => {

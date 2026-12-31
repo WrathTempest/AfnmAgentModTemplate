@@ -19,6 +19,23 @@
         ],
         "translationContext": ""
       },
+      "Blue tint strength": {
+        "english": "Blue tint strength",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[aria-label] Blue tint strength",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-aria-label",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
       "Child of the Long Road": {
         "english": "Child of the Long Road",
         "occurrences": [

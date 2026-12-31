@@ -6,10 +6,16 @@ import {
 } from './customBackground';
 import { customOrphanDestiny } from './customDestiny';
 import {
+  DEFAULT_COLOR_TEMPERATURE_KELVIN,
+  getColorTemperatureFlagKey,
   getCombatSpriteScaleFlagKey,
   getEnabledFlagKey,
+  kelvinToRgb,
+  MAX_COLOR_TEMPERATURE_KELVIN,
   MAX_COMBAT_SPRITE_SCALE,
+  MIN_COLOR_TEMPERATURE_KELVIN,
   MIN_COMBAT_SPRITE_SCALE,
+  normalizeColorTemperatureKelvin,
   normalizeCombatSpriteScale,
   normalizeEnabledFlag,
   readTemplateConfig,
@@ -22,10 +28,14 @@ function getModMetadata() {
 
 const MOD_TAG = `[${getModMetadata()?.name ?? 'mod'}]`;
 const MOD_NAME = getModMetadata()?.name ?? '';
+const COLOR_TEMPERATURE_FLAG_KEY = getColorTemperatureFlagKey(MOD_NAME);
 const ENABLED_FLAG_KEY = getEnabledFlagKey(MOD_NAME);
 const COMBAT_SPRITE_SCALE_FLAG_KEY = getCombatSpriteScaleFlagKey(MOD_NAME);
+const COLOR_TEMPERATURE_FILTER_ID = `${MOD_NAME || 'afnm-mod'}-color-temperature-filter`;
+const COLOR_TEMPERATURE_DEFS_ID = `${COLOR_TEMPERATURE_FILTER_ID}-defs`;
 
 let lastKnownLocation: string | null = null;
+let originalRootFilter: string | null = null;
 
 function log(message: string, ...args: unknown[]) {
   console.log(MOD_TAG, message, ...args);
@@ -57,6 +67,79 @@ function setCombatSpriteScale(scale: number): TemplateConfig {
     normalizeCombatSpriteScale(scale),
   );
   return getConfig();
+}
+
+function setColorTemperatureKelvin(kelvin: number): TemplateConfig {
+  window.modAPI?.actions?.setGlobalFlag?.(
+    COLOR_TEMPERATURE_FLAG_KEY,
+    normalizeColorTemperatureKelvin(kelvin),
+  );
+  const config = getConfig();
+  applyColorTemperature(config);
+  return config;
+}
+
+function applyColorTemperature(config: TemplateConfig = getConfig()) {
+  if (typeof document === 'undefined' || !document.body) return;
+
+  const root = document.documentElement;
+  const defs = document.getElementById(COLOR_TEMPERATURE_DEFS_ID);
+  if (!config.enabled) {
+    if (originalRootFilter !== null) root.style.filter = originalRootFilter;
+    defs?.remove();
+    originalRootFilter = null;
+    return;
+  }
+
+  if (originalRootFilter === null) originalRootFilter = root.style.filter;
+
+  let filter = document.getElementById(
+    COLOR_TEMPERATURE_FILTER_ID,
+  ) as SVGFilterElement | null;
+  let matrix = filter?.querySelector('feColorMatrix') as SVGFEColorMatrixElement | null;
+  if (!filter || !matrix) {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNamespace, 'svg');
+    svg.id = COLOR_TEMPERATURE_DEFS_ID;
+    svg.setAttribute('aria-hidden', 'true');
+    Object.assign(svg.style, {
+      position: 'absolute',
+      width: '0',
+      height: '0',
+      overflow: 'hidden',
+    });
+
+    const newFilter = document.createElementNS(svgNamespace, 'filter');
+    newFilter.id = COLOR_TEMPERATURE_FILTER_ID;
+    newFilter.setAttribute('color-interpolation-filters', 'sRGB');
+    newFilter.setAttribute('x', '0');
+    newFilter.setAttribute('y', '0');
+    newFilter.setAttribute('width', '100%');
+    newFilter.setAttribute('height', '100%');
+
+    const newMatrix = document.createElementNS(svgNamespace, 'feColorMatrix');
+    newMatrix.setAttribute('type', 'matrix');
+    newFilter.appendChild(newMatrix);
+    svg.appendChild(newFilter);
+    document.body.appendChild(svg);
+    filter = newFilter;
+    matrix = newMatrix;
+  }
+
+  const [red, green, blue] = kelvinToRgb(config.colorTemperatureKelvin);
+  // PD80 also restores the original HSL lightness after applying these gains.
+  // SVG filters expose a linear channel matrix, so normalize the gains by their
+  // Rec. 709 luminance to keep neutral midtones from dimming as the temperature
+  // moves away from 6500 K.
+  const luminance = Math.max(0.0001, red * 0.2126 + green * 0.7152 + blue * 0.0722);
+  const preservedRed = red / luminance;
+  const preservedGreen = green / luminance;
+  const preservedBlue = blue / luminance;
+  matrix.setAttribute(
+    'values',
+    `${preservedRed} 0 0 0 0 0 ${preservedGreen} 0 0 0 0 0 ${preservedBlue} 0 0 0 0 0 1 0`,
+  );
+  root.style.filter = `url("#${COLOR_TEMPERATURE_FILTER_ID}")${originalRootFilter ? ` ${originalRootFilter}` : ''}`;
 }
 
 function ensureDefaultConfig() {
@@ -132,7 +215,9 @@ const TemplateOptions: ModOptionsFC = ({ api }) => {
   }, []);
 
   const updateEnabled = (enabled: boolean) => {
-    setConfig(setEnabled(enabled));
+    const nextConfig = setEnabled(enabled);
+    applyColorTemperature(nextConfig);
+    setConfig(nextConfig);
   };
 
   return createElement(
@@ -160,7 +245,7 @@ const TemplateOptions: ModOptionsFC = ({ api }) => {
         createElement,
         'div',
         'body',
-        'When this character uses the Heavenly Demon Reborn background, this setting scales the player sprite in battle. It does not change enemy sprites.',
+        'Adjust the game’s color temperature. Higher Kelvin values make the image cooler; 6500 K is neutral.',
         {
           lineHeight: 1.45,
           opacity: 0.9,
@@ -234,11 +319,51 @@ const TemplateOptions: ModOptionsFC = ({ api }) => {
           ),
         ],
       ),
+      createElement(
+        'label',
+        {
+          key: 'color-temperature',
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          },
+        },
+        [
+          createTextElement(
+            createElement,
+            'span',
+            'temperature-label',
+            `Color temperature: ${config.colorTemperatureKelvin} K`,
+            { fontWeight: 600 },
+          ),
+          createElement('input', {
+            key: 'temperature-input',
+            type: 'range',
+            min: MIN_COLOR_TEMPERATURE_KELVIN,
+            max: MAX_COLOR_TEMPERATURE_KELVIN,
+            step: 100,
+            value: config.colorTemperatureKelvin,
+            'aria-label': 'Color temperature in Kelvin',
+            onChange: (event: { currentTarget: { value: string } }) => {
+              const kelvin = Number(event.currentTarget.value);
+              setConfig(setColorTemperatureKelvin(kelvin));
+            },
+          }),
+          createTextElement(
+            createElement,
+            'span',
+            'temperature-help',
+            `Try ${DEFAULT_COLOR_TEMPERATURE_KELVIN} K for a cooler look.`,
+            { fontSize: '0.85em', opacity: 0.8 },
+          ),
+        ],
+      ),
       createTextElement(
         createElement,
         'div',
         'footer',
-        'The scale applies only while the active character has the Heavenly Demon Reborn background and the mod is enabled.',
+        'Both settings are saved across game sessions. Disable the mod to hide the tint and suspend the battle scale.',
         {
           lineHeight: 1.45,
           opacity: 0.8,
@@ -357,6 +482,7 @@ function install() {
   registerBackgroundDisableProtection(modApi);
   registerOptionsUi(modApi);
   registerSnapshotListener(modApi);
+  applyColorTemperature();
 
   log('Template scaffold installed.', {
     version: MOD_METADATA.version,

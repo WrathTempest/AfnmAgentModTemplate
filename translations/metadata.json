@@ -93,6 +93,23 @@
           }
         ],
         "translationContext": ""
+      },
+      "Color temperature in Kelvin": {
+        "english": "Color temperature in Kelvin",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[aria-label] Color temperature in Kelvin",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-aria-label",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
       }
     }
   },

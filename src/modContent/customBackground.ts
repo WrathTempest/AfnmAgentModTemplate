@@ -64,11 +64,11 @@ export const customOrphanBackground: Background = {
     },
     critchance: { value: 1, stat: 'critchance' }, // Combat/crafting: critical chance.
     defense: { value: 1, stat: 'power' }, // Combat: reduces damage reaching health.
-    dr: { value: 0, stat: undefined }, // Combat: percentage damage resistance to health.
+    dr: { value: 25, stat: undefined }, // Combat: percentage damage resistance to health.
     barrierDegenReduction: { value: 50, stat: undefined }, // Combat: reduces barrier decay.
     lifesteal: { value: 15, stat: undefined }, // Combat: heals from damage dealt.
     qiDroplets: { value: 1, stat: 'qiDroplets' }, // Combat: current Qi Droplet resource.
-    dropletCostReduction: { value: -50, stat: undefined }, // Combat: lowers droplet technique costs.
+    dropletCostReduction: { value: 50, stat: undefined }, // Combat: lowers droplet technique costs.
     formationPartRecovery: { value: 100, stat: undefined }, // Combat: recovers used formation parts.
     pillReplication: { value: 100, stat: undefined }, // Combat/crafting: returns used pills.
     barrierBleedImmunity: { value: 1, stat: undefined }, // Combat: blocks barrier bleed.
@@ -85,13 +85,12 @@ export const customOrphanBackground: Background = {
     cauldronBoost: { value: 1, stat: 'cauldronBoost' }, // Crafting: increases cauldron stats.
     flameBoost: { value: 1, stat: 'flameBoost' }, // Crafting: increases flame stats.
     extraFlameSlots: { value: 3, stat: undefined }, // Crafting: adds equipable flame slots.
-    qiCostReduction: { value: -100, stat: undefined }, // Crafting: reduces action Qi costs.
-    stabilityCostReduction: { value: -100, stat: undefined }, // Crafting: reduces stability costs.
+    qiCostReduction: { value: 100, stat: undefined }, // Crafting: reduces action Qi costs.
+    stabilityCostReduction: { value: 100, stat: undefined }, // Crafting: reduces stability costs.
     successChanceBonus: { value: 100, stat: undefined }, // Crafting: raises action success chance.
-    poolCostFlat: { value: 0, stat: undefined }, // Crafting: flat change to action Qi pool cost.
-    completionBoost: { value: 50, stat: undefined }, // Crafting: increases completion gained.
-    perfectionBoost: { value: 50, stat: undefined }, // Crafting: increases perfection gained.
-    stabilityBoost: { value: 50, stat: undefined }, // Crafting: increases stability restored.
+    completionBoost: { value: 100, stat: undefined }, // Crafting: increases completion gained.
+    perfectionBoost: { value: 100, stat: undefined }, // Crafting: increases perfection gained.
+    stabilityBoost: { value: 100, stat: undefined }, // Crafting: increases stability restored.
   } as CurrentRawStats,
 
 

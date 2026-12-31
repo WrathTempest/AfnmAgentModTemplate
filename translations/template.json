@@ -9,7 +9,8 @@
       "Marked by a fate feared across the cultivation world, you were raised beyond the reach of the great sects. Hardship forged your body and sharpened your will. You now walk the demonic path on your own terms, gathering strength enough to make even the heavens take notice.": ""
     },
     "data/src/modContent:index": {
-      "Battle sprite scale": ""
+      "Battle sprite scale": "",
+      "Color temperature in Kelvin": ""
     }
   },
   "format": "afnm-translations",
