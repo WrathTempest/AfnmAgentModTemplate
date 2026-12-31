@@ -1,5 +1,8 @@
 {
   "entries": {
+    "buffs": {
+      "Crimson Smoke Aura": ""
+    },
     "data/src/modContent:Heavenly Demon": {
       "Heavenly Demon": "",
       "The heavens may name you an aberration, and the righteous sects may call you their enemy, but neither can deny your strength. You will carve your own path through the cultivation world and bring even the heavens to heel.": ""
@@ -9,8 +12,16 @@
       "Marked by a fate feared across the cultivation world, you were raised beyond the reach of the great sects. Hardship forged your body and sharpened your will. You now walk the demonic path on your own terms, gathering strength enough to make even the heavens take notice.": ""
     },
     "data/src/modContent:index": {
+      "1711 / 205": "",
       "Battle sprite scale": "",
-      "Color temperature in Kelvin": ""
+      "Color temperature in Kelvin": "",
+      "Item and spirit stone gain multiplier": "",
+      "Location reputation gain multiplier": "",
+      "M111 450 C74 400 122 352 146 312 C177 261 111 227 139 180 C161 143 180 109 163 49 C213 102 197 153 176 195 C147 254 223 288 176 346 C148 382 158 421 151 450 Z": "",
+      "M137 450 C103 407 147 370 125 332 C95 281 144 246 123 202 C105 166 89 132 111 66 C62 123 84 172 100 210 C125 265 59 299 101 353 C126 385 116 419 106 450 Z": "",
+      "M152 450 C125 405 171 378 155 337 C137 291 178 259 158 219 C140 182 151 137 176 91 C184 158 171 185 187 222 C209 274 174 303 187 346 C199 386 180 419 179 450 Z": "",
+      "M177 450 C211 396 163 361 184 317 C211 262 162 232 180 188 C194 153 222 109 205 31 C257 104 231 154 216 197 C195 252 259 293 213 349 C185 384 194 420 204 450 Z": "",
+      "M194 450 C159 409 205 369 227 329 C253 282 207 241 228 202 C250 160 270 123 246 57 C298 116 272 166 255 208 C232 263 297 296 254 350 C229 381 241 421 249 450 Z": ""
     }
   },
   "format": "afnm-translations",

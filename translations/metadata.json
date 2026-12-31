@@ -1,5 +1,37 @@
 {
   "entries": {
+    "buffs": {
+      "Crimson Smoke Aura": {
+        "english": "Crimson Smoke Aura",
+        "occurrences": [
+          {
+            "category": "buffs",
+            "fieldKey": "[displayName] Crimson Smoke Aura",
+            "objectId": " Crimson Smoke Aura"
+          },
+          {
+            "category": "buffs",
+            "fieldKey": "[displayName] Crimson Smoke Aura",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "category": "buffs",
+            "context": "technique-tooltip-runtime",
+            "field": "displayName",
+            "file": "src/modContent/index.ts",
+            "parentId": " Crimson Smoke Aura"
+          },
+          {
+            "context": "data-displayName",
+            "file": "src/modContent/index.ts",
+            "objectType": "buff"
+          }
+        ],
+        "translationContext": ""
+      }
+    },
     "data/src/modContent:Heavenly Demon": {
       "Heavenly Demon": {
         "english": "Heavenly Demon",
@@ -77,6 +109,23 @@
       }
     },
     "data/src/modContent:index": {
+      "1711 / 205": {
+        "english": "1711 / 205",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[aspectRatio] 1711 / 205",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-aspectRatio",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
       "Battle sprite scale": {
         "english": "Battle sprite scale",
         "occurrences": [
@@ -106,6 +155,125 @@
         "sources": [
           {
             "context": "data-aria-label",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "Item and spirit stone gain multiplier": {
+        "english": "Item and spirit stone gain multiplier",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[aria-label] Item and spirit stone gain multiplier",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-aria-label",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "Location reputation gain multiplier": {
+        "english": "Location reputation gain multiplier",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[aria-label] Location reputation gain multiplier",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-aria-label",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "M111 450 C74 400 122 352 146 312 C177 261 111 227 139 180 C161 143 180 109 163 49 C213 102 197 153 176 195 C147 254 223 288 176 346 C148 382 158 421 151 450 Z": {
+        "english": "M111 450 C74 400 122 352 146 312 C177 261 111 227 139 180 C161 143 180 109 163 49 C213 102 197 153 176 195 C147 254 223 288 176 346 C148 382 158 421 151 450 Z",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[d] M111 450 C74 400 122 352 146 312 C177 261 111 227 139 180 C161 143 180 109 163 49 C213 102 197 153 176 195 C147 254 223 288 176 346 C148 382 158 421 151 450 Z",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-d",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "M137 450 C103 407 147 370 125 332 C95 281 144 246 123 202 C105 166 89 132 111 66 C62 123 84 172 100 210 C125 265 59 299 101 353 C126 385 116 419 106 450 Z": {
+        "english": "M137 450 C103 407 147 370 125 332 C95 281 144 246 123 202 C105 166 89 132 111 66 C62 123 84 172 100 210 C125 265 59 299 101 353 C126 385 116 419 106 450 Z",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[d] M137 450 C103 407 147 370 125 332 C95 281 144 246 123 202 C105 166 89 132 111 66 C62 123 84 172 100 210 C125 265 59 299 101 353 C126 385 116 419 106 450 Z",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-d",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "M152 450 C125 405 171 378 155 337 C137 291 178 259 158 219 C140 182 151 137 176 91 C184 158 171 185 187 222 C209 274 174 303 187 346 C199 386 180 419 179 450 Z": {
+        "english": "M152 450 C125 405 171 378 155 337 C137 291 178 259 158 219 C140 182 151 137 176 91 C184 158 171 185 187 222 C209 274 174 303 187 346 C199 386 180 419 179 450 Z",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[d] M152 450 C125 405 171 378 155 337 C137 291 178 259 158 219 C140 182 151 137 176 91 C184 158 171 185 187 222 C209 274 174 303 187 346 C199 386 180 419 179 450 Z",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-d",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "M177 450 C211 396 163 361 184 317 C211 262 162 232 180 188 C194 153 222 109 205 31 C257 104 231 154 216 197 C195 252 259 293 213 349 C185 384 194 420 204 450 Z": {
+        "english": "M177 450 C211 396 163 361 184 317 C211 262 162 232 180 188 C194 153 222 109 205 31 C257 104 231 154 216 197 C195 252 259 293 213 349 C185 384 194 420 204 450 Z",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[d] M177 450 C211 396 163 361 184 317 C211 262 162 232 180 188 C194 153 222 109 205 31 C257 104 231 154 216 197 C195 252 259 293 213 349 C185 384 194 420 204 450 Z",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-d",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "M194 450 C159 409 205 369 227 329 C253 282 207 241 228 202 C250 160 270 123 246 57 C298 116 272 166 255 208 C232 263 297 296 254 350 C229 381 241 421 249 450 Z": {
+        "english": "M194 450 C159 409 205 369 227 329 C253 282 207 241 228 202 C250 160 270 123 246 57 C298 116 272 166 255 208 C232 263 297 296 254 350 C229 381 241 421 249 450 Z",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[d] M194 450 C159 409 205 369 227 329 C253 282 207 241 228 202 C250 160 270 123 246 57 C298 116 272 166 255 208 C232 263 297 296 254 350 C229 381 241 421 249 450 Z",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-d",
             "file": "src/modContent/index.ts"
           }
         ],

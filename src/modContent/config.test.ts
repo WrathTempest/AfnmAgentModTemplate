@@ -15,19 +15,39 @@ describe('template config helpers', () => {
       enabled: true,
       combatSpriteScale: 1.25,
       colorTemperatureKelvin: 8800,
+      itemGainMultiplier: 2,
+      reputationGainMultiplier: 2,
     });
   });
 
   it('treats 0 as disabled and any non-zero value as enabled', () => {
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 0 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: false, combatSpriteScale: 1.25, colorTemperatureKelvin: 8800 });
+    ).toEqual({
+      enabled: false,
+      combatSpriteScale: 1.25,
+      colorTemperatureKelvin: 8800,
+      itemGainMultiplier: 2,
+      reputationGainMultiplier: 2,
+    });
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 1 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: true, combatSpriteScale: 1.25, colorTemperatureKelvin: 8800 });
+    ).toEqual({
+      enabled: true,
+      combatSpriteScale: 1.25,
+      colorTemperatureKelvin: 8800,
+      itemGainMultiplier: 2,
+      reputationGainMultiplier: 2,
+    });
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 2 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: true, combatSpriteScale: 1.25, colorTemperatureKelvin: 8800 });
+    ).toEqual({
+      enabled: true,
+      combatSpriteScale: 1.25,
+      colorTemperatureKelvin: 8800,
+      itemGainMultiplier: 2,
+      reputationGainMultiplier: 2,
+    });
   });
 
   it('normalizes booleans to numeric global flag values', () => {

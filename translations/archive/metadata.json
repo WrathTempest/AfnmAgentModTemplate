@@ -1,6 +1,142 @@
 {
   "entries": {
     "$unplaced": {
+      "-12deg": {
+        "english": "-12deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] -12deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "-5deg": {
+        "english": "-5deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] -5deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "-7deg": {
+        "english": "-7deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] -7deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "-9deg": {
+        "english": "-9deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] -9deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "10deg": {
+        "english": "10deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] 10deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "12deg": {
+        "english": "12deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] 12deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "7deg": {
+        "english": "7deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] 7deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
+      "8deg": {
+        "english": "8deg",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[angle] 8deg",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-angle",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      },
       "A life spent traveling taught you to adapt quickly and find opportunity wherever you arrive.": {
         "english": "A life spent traveling taught you to adapt quickly and find opportunity wherever you arrive.",
         "occurrences": [
@@ -86,6 +222,23 @@
             "context": "data-description",
             "file": "src/modContent/customBackground.ts",
             "parentId": "Orphan of the Ashen Road"
+          }
+        ],
+        "translationContext": ""
+      },
+      "ease-in-out": {
+        "english": "ease-in-out",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[animationTimingFunction] ease-in-out",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-animationTimingFunction",
+            "file": "src/modContent/index.ts"
           }
         ],
         "translationContext": ""

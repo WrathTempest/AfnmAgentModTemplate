@@ -5,6 +5,14 @@ export const CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG =
   'custom_orphan_background.disable_protection';
 export const CUSTOM_ORPHAN_COMBAT_SPRITE_SCALE_FLAG =
   'custom_orphan_background.combat_sprite_scale';
+export const CUSTOM_ORPHAN_ITEM_GAIN_MULTIPLIER_FLAG =
+  'custom_orphan_background.item_gain_multiplier';
+export const CUSTOM_ORPHAN_FREE_CRAFTING_FLAG =
+  'custom_orphan_background.free_crafting';
+export const CUSTOM_ORPHAN_REPUTATION_MULTIPLIER_FLAG =
+  'custom_orphan_background.reputation_multiplier';
+export const CUSTOM_ORPHAN_SEGMENTED_HEALTH_FLAG =
+  'custom_orphan_background.segmented_health';
 
 // AFNM 0.7.26 adds these two combat-stat names. The locally installed
 // afnm-types 0.7.23 declaration has the rest of this map but not these keys.
@@ -54,8 +62,8 @@ export const customOrphanBackground: Background = {
   // `value` is multiplied by the named stat. Most entries are zero examples.
   // Shared names (such as resistance and critchance) cover both contexts.
   rawStats: {
-    maxhp: { value: 3, stat: 'maxhp' }, // Combat: maximum health.
-    maxbarrier: { value: 1, stat: 'maxbarrier' }, // Combat: maximum barrier.
+    maxhp: { value: 1, stat: 'maxhp' }, // Combat: maximum health.
+    maxbarrier: { value: 0.5, stat: 'maxbarrier' }, // Combat: maximum barrier.
     maxtoxicity: { value: 3, stat: 'maxtoxicity' }, // Combat/crafting: toxicity capacity.
     resistance: { value: 3, stat: 'resistance' }, // Combat/crafting: toxicity resistance.
     power: {
@@ -65,12 +73,12 @@ export const customOrphanBackground: Background = {
     critchance: { value: 1, stat: 'critchance' }, // Combat/crafting: critical chance.
     defense: { value: 1, stat: 'power' }, // Combat: reduces damage reaching health.
     dr: { value: 25, stat: undefined }, // Combat: percentage damage resistance to health.
-    barrierDegenReduction: { value: 50, stat: undefined }, // Combat: reduces barrier decay.
+    barrierDegenReduction: { value: 20, stat: undefined }, // Combat: reduces barrier decay.
     lifesteal: { value: 15, stat: undefined }, // Combat: heals from damage dealt.
     qiDroplets: { value: 1, stat: 'qiDroplets' }, // Combat: current Qi Droplet resource.
     dropletCostReduction: { value: 50, stat: undefined }, // Combat: lowers droplet technique costs.
-    formationPartRecovery: { value: 100, stat: undefined }, // Combat: recovers used formation parts.
-    pillReplication: { value: 100, stat: undefined }, // Combat/crafting: returns used pills.
+    formationPartRecovery: { value: 3, stat: undefined }, // Combat: recovers used formation parts.
+    pillReplication: { value: 3, stat: undefined }, // Combat/crafting: returns used pills.
     barrierBleedImmunity: { value: 1, stat: undefined }, // Combat: blocks barrier bleed.
 
     maxpool: { value: 1, stat: 'maxpool' }, // Crafting: maximum Qi pool.
@@ -112,6 +120,22 @@ export const customOrphanBackground: Background = {
     },
     {
       flag: CUSTOM_ORPHAN_COMBAT_SPRITE_SCALE_FLAG,
+      value: 1,
+    },
+    {
+      flag: CUSTOM_ORPHAN_ITEM_GAIN_MULTIPLIER_FLAG,
+      value: 1,
+    },
+    {
+      flag: CUSTOM_ORPHAN_FREE_CRAFTING_FLAG,
+      value: 1,
+    },
+    {
+      flag: CUSTOM_ORPHAN_REPUTATION_MULTIPLIER_FLAG,
+      value: 1,
+    },
+    {
+      flag: CUSTOM_ORPHAN_SEGMENTED_HEALTH_FLAG,
       value: 1,
     },
   ],

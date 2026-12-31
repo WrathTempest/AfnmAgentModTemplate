@@ -2,6 +2,8 @@ export type TemplateConfig = {
   enabled: boolean;
   combatSpriteScale: number;
   colorTemperatureKelvin: number;
+  itemGainMultiplier: number;
+  reputationGainMultiplier: number;
 };
 
 export const DEFAULT_COMBAT_SPRITE_SCALE = 1.25;
@@ -10,6 +12,12 @@ export const MAX_COMBAT_SPRITE_SCALE = 4;
 export const DEFAULT_COLOR_TEMPERATURE_KELVIN = 8800;
 export const MIN_COLOR_TEMPERATURE_KELVIN = 1000;
 export const MAX_COLOR_TEMPERATURE_KELVIN = 40000;
+export const DEFAULT_ITEM_GAIN_MULTIPLIER = 2;
+export const MIN_ITEM_GAIN_MULTIPLIER = 1;
+export const MAX_ITEM_GAIN_MULTIPLIER = 10;
+export const DEFAULT_REPUTATION_GAIN_MULTIPLIER = 2;
+export const MIN_REPUTATION_GAIN_MULTIPLIER = 1;
+export const MAX_REPUTATION_GAIN_MULTIPLIER = 10;
 
 export function getEnabledFlagKey(modName: string): string {
   return `${modName}.enabled`;
@@ -21,6 +29,14 @@ export function getCombatSpriteScaleFlagKey(modName: string): string {
 
 export function getColorTemperatureFlagKey(modName: string): string {
   return `${modName}.colorTemperatureKelvin`;
+}
+
+export function getItemGainMultiplierFlagKey(modName: string): string {
+  return `${modName}.itemGainMultiplier`;
+}
+
+export function getReputationGainMultiplierFlagKey(modName: string): string {
+  return `${modName}.reputationGainMultiplier`;
 }
 
 export function normalizeCombatSpriteScale(scale: number): number {
@@ -39,6 +55,23 @@ export function normalizeColorTemperatureKelvin(kelvin: number): number {
     Math.max(MIN_COLOR_TEMPERATURE_KELVIN, kelvin),
   );
   return Math.round(clamped / 100) * 100;
+}
+
+export function normalizeItemGainMultiplier(multiplier: number): number {
+  if (!Number.isFinite(multiplier)) return DEFAULT_ITEM_GAIN_MULTIPLIER;
+  return Math.round(
+    Math.min(MAX_ITEM_GAIN_MULTIPLIER, Math.max(MIN_ITEM_GAIN_MULTIPLIER, multiplier)),
+  );
+}
+
+export function normalizeReputationGainMultiplier(multiplier: number): number {
+  if (!Number.isFinite(multiplier)) return DEFAULT_REPUTATION_GAIN_MULTIPLIER;
+  return Math.round(
+    Math.min(
+      MAX_REPUTATION_GAIN_MULTIPLIER,
+      Math.max(MIN_REPUTATION_GAIN_MULTIPLIER, multiplier),
+    ),
+  );
 }
 
 export function kelvinToRgb(kelvin: number): [number, number, number] {
@@ -84,6 +117,13 @@ export function readTemplateConfig(
     ),
     colorTemperatureKelvin: normalizeColorTemperatureKelvin(
       flags[getColorTemperatureFlagKey(modName)] ?? DEFAULT_COLOR_TEMPERATURE_KELVIN,
+    ),
+    itemGainMultiplier: normalizeItemGainMultiplier(
+      flags[getItemGainMultiplierFlagKey(modName)] ?? DEFAULT_ITEM_GAIN_MULTIPLIER,
+    ),
+    reputationGainMultiplier: normalizeReputationGainMultiplier(
+      flags[getReputationGainMultiplierFlagKey(modName)] ??
+        DEFAULT_REPUTATION_GAIN_MULTIPLIER,
     ),
   };
 }

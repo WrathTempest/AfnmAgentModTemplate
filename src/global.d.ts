@@ -4,6 +4,8 @@ type TemplateConfig = {
   enabled: boolean;
   combatSpriteScale: number;
   colorTemperatureKelvin: number;
+  itemGainMultiplier: number;
+  reputationGainMultiplier: number;
 };
 
 type TemplateDebugApi = {

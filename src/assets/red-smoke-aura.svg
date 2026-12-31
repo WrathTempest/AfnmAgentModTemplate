@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="440" viewBox="0 0 300 440">
+  <defs>
+    <radialGradient id="smoke" cx="50%" cy="54%" r="60%">
+      <stop offset="0" stop-color="#ff2838" stop-opacity=".56" />
+      <stop offset=".5" stop-color="#c60025" stop-opacity=".34" />
+      <stop offset="1" stop-color="#720018" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e5002c" stop-opacity=".42" />
+      <stop offset=".65" stop-color="#9b001d" stop-opacity=".2" />
+      <stop offset="1" stop-color="#620014" stop-opacity="0" />
+    </radialGradient>
+    <filter id="smokeEdge" x="-45%" y="-40%" width="190%" height="190%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="8" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="groundBlur" x="-35%" y="-100%" width="170%" height="300%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <path id="cloud" d="M-31 13 C-44 4 -35 -14 -20 -16 C-26 -31 -9 -42 4 -31 C17 -47 38 -35 34 -19 C50 -10 44 9 29 15 C21 31 2 29 -8 19 C-19 28 -34 23 -31 13Z" />
+    <style>
+      .wisp { opacity: .42; transform-box: fill-box; transform-origin: center; animation: rise 3.4s linear infinite; }
+      .wisp-a { animation-delay: -2.6s; --drift: -18px; }
+      .wisp-b { animation-delay: -1.7s; --drift: 14px; }
+      .wisp-c { animation-delay: -.8s; --drift: -9px; }
+      .wisp-d { animation-delay: -3.1s; --drift: 20px; }
+      .wisp-e { animation-delay: -1.1s; --drift: -22px; }
+      @keyframes rise {
+        0% { opacity: 0; transform: translate(0, 12px) scale(.58); }
+        18% { opacity: .62; }
+        68% { opacity: .34; }
+        100% { opacity: 0; transform: translate(var(--drift), -175px) scale(1.5); }
+      }
+    </style>
+  </defs>
+  <ellipse cx="150" cy="411" rx="110" ry="24" fill="url(#ground)" filter="url(#groundBlur)" />
+  <ellipse cx="150" cy="410" rx="72" ry="11" fill="#d90028" opacity=".16" />
+  <g filter="url(#smokeEdge)" fill="url(#smoke)">
+    <g transform="translate(100 382)"><use href="#cloud" class="wisp wisp-a" /></g>
+    <g transform="translate(178 395)"><use href="#cloud" class="wisp wisp-b" /></g>
+    <g transform="translate(137 355)"><use href="#cloud" class="wisp wisp-c" /></g>
+    <g transform="translate(208 365)"><use href="#cloud" class="wisp wisp-d" /></g>
+    <g transform="translate(78 405)"><use href="#cloud" class="wisp wisp-e" /></g>
+  </g>
+</svg>
