@@ -75,6 +75,25 @@
         ],
         "translationContext": ""
       }
+    },
+    "data/src/modContent:index": {
+      "Battle sprite scale": {
+        "english": "Battle sprite scale",
+        "occurrences": [
+          {
+            "category": "data",
+            "fieldKey": "[aria-label] Battle sprite scale",
+            "objectId": "src/modContent:index"
+          }
+        ],
+        "sources": [
+          {
+            "context": "data-aria-label",
+            "file": "src/modContent/index.ts"
+          }
+        ],
+        "translationContext": ""
+      }
     }
   },
   "format": "afnm-translation-metadata",

@@ -3,6 +3,8 @@ import { customOrphanDestiny } from './customDestiny';
 
 export const CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG =
   'custom_orphan_background.disable_protection';
+export const CUSTOM_ORPHAN_COMBAT_SPRITE_SCALE_FLAG =
+  'custom_orphan_background.combat_sprite_scale';
 
 // AFNM 0.7.26 adds these two combat-stat names. The locally installed
 // afnm-types 0.7.23 declaration has the rest of this map but not these keys.
@@ -107,6 +109,10 @@ export const customOrphanBackground: Background = {
   flags: [
     {
       flag: CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG,
+      value: 1,
+    },
+    {
+      flag: CUSTOM_ORPHAN_COMBAT_SPRITE_SCALE_FLAG,
       value: 1,
     },
   ],

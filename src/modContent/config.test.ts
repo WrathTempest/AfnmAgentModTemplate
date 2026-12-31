@@ -11,19 +11,22 @@ describe('template config helpers', () => {
   });
 
   it('defaults to enabled when the flag is unset', () => {
-    expect(readTemplateConfig({}, 'afnm-my-mod')).toEqual({ enabled: true });
+    expect(readTemplateConfig({}, 'afnm-my-mod')).toEqual({
+      enabled: true,
+      combatSpriteScale: 1.25,
+    });
   });
 
   it('treats 0 as disabled and any non-zero value as enabled', () => {
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 0 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: false });
+    ).toEqual({ enabled: false, combatSpriteScale: 1.25 });
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 1 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: true });
+    ).toEqual({ enabled: true, combatSpriteScale: 1.25 });
     expect(
       readTemplateConfig({ 'afnm-my-mod.enabled': 2 }, 'afnm-my-mod'),
-    ).toEqual({ enabled: true });
+    ).toEqual({ enabled: true, combatSpriteScale: 1.25 });
   });
 
   it('normalizes booleans to numeric global flag values', () => {

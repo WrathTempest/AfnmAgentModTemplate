@@ -1,11 +1,5 @@
 {
   "entries": {
-    "$unplaced": {
-      "A life spent traveling taught you to adapt quickly and find opportunity wherever you arrive.": "",
-      "Child of the Long Road": "",
-      "Orphan of the Ashen Road": "",
-      "You grew up alone on the roads between settlements, learning to survive by watching, listening, and making do with what others left behind.": ""
-    },
     "data/src/modContent:Heavenly Demon": {
       "Heavenly Demon": "",
       "The heavens may name you an aberration, and the righteous sects may call you their enemy, but neither can deny your strength. You will carve your own path through the cultivation world and bring even the heavens to heel.": ""
@@ -13,6 +7,9 @@
     "data/src/modContent:Heavenly Demon Reborn": {
       "Heavenly Demon Reborn": "",
       "Marked by a fate feared across the cultivation world, you were raised beyond the reach of the great sects. Hardship forged your body and sharpened your will. You now walk the demonic path on your own terms, gathering strength enough to make even the heavens take notice.": ""
+    },
+    "data/src/modContent:index": {
+      "Battle sprite scale": ""
     }
   },
   "format": "afnm-translations",

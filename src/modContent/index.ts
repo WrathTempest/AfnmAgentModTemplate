@@ -1,11 +1,16 @@
-import type { ModAPI, ModOptionsFC, RootState } from 'afnm-types';
+import type { CombatEntity, ModAPI, ModOptionsFC, RootState } from 'afnm-types';
 import {
+  CUSTOM_ORPHAN_COMBAT_SPRITE_SCALE_FLAG,
   CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG,
   customOrphanBackground,
 } from './customBackground';
 import { customOrphanDestiny } from './customDestiny';
 import {
+  getCombatSpriteScaleFlagKey,
   getEnabledFlagKey,
+  MAX_COMBAT_SPRITE_SCALE,
+  MIN_COMBAT_SPRITE_SCALE,
+  normalizeCombatSpriteScale,
   normalizeEnabledFlag,
   readTemplateConfig,
   type TemplateConfig,
@@ -16,7 +21,9 @@ function getModMetadata() {
 }
 
 const MOD_TAG = `[${getModMetadata()?.name ?? 'mod'}]`;
-const ENABLED_FLAG_KEY = getEnabledFlagKey(getModMetadata()?.name ?? '');
+const MOD_NAME = getModMetadata()?.name ?? '';
+const ENABLED_FLAG_KEY = getEnabledFlagKey(MOD_NAME);
+const COMBAT_SPRITE_SCALE_FLAG_KEY = getCombatSpriteScaleFlagKey(MOD_NAME);
 
 let lastKnownLocation: string | null = null;
 
@@ -44,6 +51,14 @@ function setEnabled(enabled: boolean): TemplateConfig {
   return getConfig();
 }
 
+function setCombatSpriteScale(scale: number): TemplateConfig {
+  window.modAPI?.actions?.setGlobalFlag?.(
+    COMBAT_SPRITE_SCALE_FLAG_KEY,
+    normalizeCombatSpriteScale(scale),
+  );
+  return getConfig();
+}
+
 function ensureDefaultConfig() {
   const flags = getGlobalFlags();
   if (flags[ENABLED_FLAG_KEY] === undefined) {
@@ -63,6 +78,38 @@ function createTextElement(
   style: Record<string, string | number> = {},
 ) {
   return createElement(type, { key, style }, text);
+}
+
+function applyCombatSpriteScale(combatEntity: CombatEntity, multiplier: number) {
+  if (multiplier === 1) return;
+
+  // AFNM applies the player's resolved portrait pack after this ModAPI hook,
+  // assigning its authored idle scale over `renderScale`. Keep the multiplier
+  // live through those assignments, then replace the accessor with a plain
+  // number before the next render/reducer turn.
+  let baseScale = combatEntity.renderScale;
+  const getScaledRenderScale = () => baseScale * multiplier;
+  Object.defineProperty(combatEntity, 'renderScale', {
+    configurable: true,
+    enumerable: true,
+    get: getScaledRenderScale,
+    set: (value: number) => {
+      baseScale = value;
+    },
+  });
+
+  queueMicrotask(() => {
+    const descriptor = Object.getOwnPropertyDescriptor(combatEntity, 'renderScale');
+    if (descriptor?.get !== getScaledRenderScale || descriptor.configurable === false) {
+      return;
+    }
+    Object.defineProperty(combatEntity, 'renderScale', {
+      configurable: true,
+      enumerable: true,
+      writable: true,
+      value: getScaledRenderScale(),
+    });
+  });
 }
 
 const TemplateOptions: ModOptionsFC = ({ api }) => {
@@ -113,7 +160,7 @@ const TemplateOptions: ModOptionsFC = ({ api }) => {
         createElement,
         'div',
         'body',
-        'This template stores cross-save mod settings in numeric global flags and keeps read-only state access on the official snapshot path by default.',
+        'When this character uses the Heavenly Demon Reborn background, this setting scales the player sprite in battle. It does not change enemy sprites.',
         {
           lineHeight: 1.45,
           opacity: 0.9,
@@ -147,11 +194,51 @@ const TemplateOptions: ModOptionsFC = ({ api }) => {
           ),
         ],
       ),
+      createElement(
+        'label',
+        {
+          key: 'combat-sprite-scale',
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          },
+        },
+        [
+          createTextElement(
+            createElement,
+            'span',
+            'scale-label',
+            `Battle sprite scale: ${Math.round(config.combatSpriteScale * 100)}%`,
+            { fontWeight: 600 },
+          ),
+          createElement('input', {
+            key: 'scale-input',
+            type: 'range',
+            min: MIN_COMBAT_SPRITE_SCALE * 100,
+            max: MAX_COMBAT_SPRITE_SCALE * 100,
+            step: 5,
+            value: Math.round(config.combatSpriteScale * 100),
+            'aria-label': 'Battle sprite scale',
+            onChange: (event: { currentTarget: { value: string } }) => {
+              const percent = Number(event.currentTarget.value);
+              setConfig(setCombatSpriteScale(percent / 100));
+            },
+          }),
+          createTextElement(
+            createElement,
+            'span',
+            'scale-help',
+            `Choose ${MIN_COMBAT_SPRITE_SCALE * 100}%–${MAX_COMBAT_SPRITE_SCALE * 100}%; 100% keeps the normal size.`,
+            { fontSize: '0.85em', opacity: 0.8 },
+          ),
+        ],
+      ),
       createTextElement(
         createElement,
         'div',
         'footer',
-        'Replace this options panel with your real mod settings, but keep the same global-flag persistence pattern unless the setting truly belongs in save-scoped data.',
+        'The scale applies only while the active character has the Heavenly Demon Reborn background and the mod is enabled.',
         {
           lineHeight: 1.45,
           opacity: 0.8,
@@ -189,42 +276,50 @@ function registerBackgroundDisableProtection(modApi: ModAPI) {
   modApi.hooks?.onCreatePlayerCombatEntity?.((player, combatEntity, _breakthrough, flags) => {
     const hasBackground = player.background.includes(customOrphanBackground.name);
     const hasBackgroundFlag = flags[CUSTOM_ORPHAN_DISABLE_PROTECTION_FLAG] === 1;
-    if (!hasBackground && !hasBackgroundFlag) return combatEntity;
+    const hasSpriteScaleFlag = flags[CUSTOM_ORPHAN_COMBAT_SPRITE_SCALE_FLAG] === 1;
+    if (!hasBackground && !hasBackgroundFlag && !hasSpriteScaleFlag) return combatEntity;
 
-    const interceptorName = `${customOrphanBackground.name} — Disable Protection`;
-    if (combatEntity.buffs.some((buff) => buff.name === interceptorName)) {
-      return combatEntity;
+    if (hasBackground || hasBackgroundFlag) {
+      const interceptorName = `${customOrphanBackground.name} — Disable Protection`;
+      if (!combatEntity.buffs.some((buff) => buff.name === interceptorName)) {
+        // This passive intercepts ordinary incoming buffs that grant one of the
+        // disabled stats. AFNM blocks the whole matching buff stack, so a mixed
+        // buff with another useful stat/effect is blocked too. Instant applications
+        // and direct stat writes do not pass through this interceptor.
+        combatEntity.buffs.push({
+          name: interceptorName,
+          icon: '',
+          canStack: false,
+          stacks: 1,
+          stats: undefined,
+          deweight: true,
+          interceptBuffEffects: [
+            {
+              statFilter: [
+                'fistDisabled',
+                'bloodDisabled',
+                'blossomDisabled',
+                'cloudDisabled',
+                'celestialDisabled',
+                'weaponDisabled',
+                'noneDisabled',
+                'pillsDisabled',
+                'dropletsDisabled',
+              ],
+              effects: [],
+              blockAmount: { value: 1, stat: undefined, eqn: 'incoming' },
+            },
+          ],
+        });
+      }
     }
 
-    // This passive intercepts ordinary incoming buffs that grant one of the
-    // disabled stats. AFNM blocks the whole matching buff stack, so a mixed
-    // buff with another useful stat/effect is blocked too. Instant applications
-    // and direct stat writes do not pass through this interceptor.
-    combatEntity.buffs.push({
-      name: interceptorName,
-      icon: '',
-      canStack: false,
-      stacks: 1,
-      stats: undefined,
-      deweight: true,
-      interceptBuffEffects: [
-        {
-          statFilter: [
-            'fistDisabled',
-            'bloodDisabled',
-            'blossomDisabled',
-            'cloudDisabled',
-            'celestialDisabled',
-            'weaponDisabled',
-            'noneDisabled',
-            'pillsDisabled',
-            'dropletsDisabled',
-          ],
-          effects: [],
-          blockAmount: { value: 1, stat: undefined, eqn: 'incoming' },
-        },
-      ],
-    });
+    if (hasBackground || hasSpriteScaleFlag) {
+      const config = getConfig();
+      if (config.enabled) {
+        applyCombatSpriteScale(combatEntity, config.combatSpriteScale);
+      }
+    }
 
     return combatEntity;
   });

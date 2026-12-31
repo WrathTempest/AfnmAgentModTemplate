@@ -2,6 +2,7 @@ import type { ModAPI, RootState } from 'afnm-types';
 
 type TemplateConfig = {
   enabled: boolean;
+  combatSpriteScale: number;
 };
 
 type TemplateDebugApi = {
